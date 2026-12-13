@@ -1,0 +1,123 @@
+/* 顶部与交互容器使用同一套间距。主题负责原生控件、焦点和错误状态。 */
+:root {
+    --rp-ink: #172d27;
+    --rp-deep: #153c33;
+    --rp-paper: #ffffff;
+    --rp-line: #d6e0d8;
+    --rp-radius: 1.125rem;
+}
+
+.stMain .block-container {
+    max-width: 78rem;
+    padding-top: clamp(3.2rem, 6vw, 4.75rem);
+    padding-bottom: 3rem;
+}
+
+.rp-banner {
+    padding: clamp(1.65rem, 4vw, 3.15rem);
+    min-height: 13rem;
+    overflow: hidden;
+    isolation: isolate;
+    position: relative;
+    border: 1px solid #2e5649;
+    border-radius: calc(var(--rp-radius) + .375rem);
+    background: radial-gradient(ellipse at 86% 88%, #316957 0%, transparent 60%), var(--rp-deep);
+    color: white;
+}
+
+.rp-banner::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 58%;
+    background: repeating-linear-gradient(125deg, transparent 0 22px, #bdede019 23px 24px, transparent 25px 43px);
+    mask-image: linear-gradient(90deg, transparent, black);
+    pointer-events: none;
+}
+
+.rp-banner .rp-eyebrow {
+    margin: 0 0 .75rem;
+    color: #c5e7d3;
+    font-size: .78rem;
+    font-weight: 650;
+    letter-spacing: .1em;
+}
+
+.rp-banner h1 {
+    padding: 0;
+    margin: 0;
+    color: white;
+    font-size: clamp(1.85rem, 4vw, 3.35rem);
+    font-weight: 730;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+}
+
+.rp-banner .rp-description {
+    margin: .9rem 0 0;
+    max-width: 37rem;
+    color: #e0f1e9;
+    line-height: 1.65;
+}
+
+.stMain [data-testid="stForm"],
+.stMain [data-testid="stExpander"] details {
+    background: var(--rp-paper);
+    border: 1px solid var(--rp-line);
+    border-radius: var(--rp-radius);
+}
+
+.stMain [data-testid="stForm"] {
+    padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.stMain .stTabs [data-baseweb="tab-list"] {
+    gap: .45rem;
+    overflow-x: auto;
+}
+
+.stMain .stTabs [role="tab"] {
+    padding-inline: .85rem;
+    min-height: 2.8rem;
+}
+
+.stMain .stTabs [role="tab"][aria-selected="true"] {
+    background: #e1eee5;
+    border-radius: .65rem .65rem 0 0;
+}
+
+.stMain .stChatMessage {
+    background: var(--rp-paper);
+    border: 1px solid var(--rp-line);
+    border-radius: var(--rp-radius);
+}
+
+.stMain .stChatMessage:has([data-testid="stChatMessageAvatarUser"]) {
+    background: #e8f0e9;
+}
+
+.stMain .stChatMessage [data-testid="stText"],
+.stMain .stExpander [data-testid="stText"] {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.stMain .stChatMessage [data-testid="stText"] span,
+.stMain .stExpander [data-testid="stText"] span {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.st-key-rp-chat-tools,
+.st-key-rp-chat-empty {
+    background: var(--rp-paper);
+    border-color: var(--rp-line);
+    border-radius: var(--rp-radius);
+}
+
+@media (max-width: 42rem) {
+    .rp-banner { min-height: auto; }
+    .rp-banner::after { opacity: .55; }
+    .stMain .stTabs [role="tab"] { padding-inline: .55rem; }
+}

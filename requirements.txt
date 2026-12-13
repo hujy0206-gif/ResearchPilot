@@ -1,0 +1,16 @@
+httpx>=0.28,<1
+chromadb>=1.1,<2
+defusedxml>=0.7,<1
+huggingface-hub>=0.23,<3
+langchain-deepseek>=1,<2
+langgraph>=1,<2
+langgraph-checkpoint-sqlite>=3,<4
+pydantic>=2.10,<3
+python-dotenv>=1,<2
+PyMuPDF>=1.26,<2
+sentence-transformers>=5,<6
+# 重排器用 PyTorch 检测 CUDA 并选择权重精度。GPU 环境需安装兼容的 CUDA 构建。
+torch>=1.11
+# [2026-12-07 · 2026-12-07-1955-f02-paper-reader] 保留原范围。PDF 端到端测试使用新版 AppTest 文件上传。
+# streamlit>=1.49,<2
+streamlit>=1.68,<2
